@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video · NaviDedica</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../logo-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Dancing+Script:wght@700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#v{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;background:#07050c}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+/* teléfono principal */
+.phone{position:absolute;left:220px;top:250px;width:640px;height:1300px;border-radius:86px;padding:18px;z-index:5;
+ background:linear-gradient(145deg,#4a4a58,#15151c 38%,#2c2c36 70%,#4a4a58);box-shadow:inset 0 0 0 2px #6a6a80,0 50px 120px #000e,0 0 160px var(--glow,#ef444466)}
+.scr{position:absolute;left:18px;top:18px;width:604px;height:1264px;border-radius:68px;overflow:hidden;background:#0c0a12}
+.status{position:absolute;left:0;right:0;top:0;height:64px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:8px 52px 0 58px;font:800 25px 'Plus Jakarta Sans';background:linear-gradient(#000d,#0000)}
+.status svg{height:22px;fill:#fff}
+.island{position:absolute;left:50%;top:13px;width:176px;height:46px;margin-left:-88px;border-radius:23px;background:#000;z-index:31}
+.glare{position:absolute;inset:0;z-index:33;border-radius:68px;background:linear-gradient(120deg,#ffffff12 0 16%,transparent 28%);pointer-events:none}
+.flash{position:absolute;inset:0;z-index:32;background:#fff;opacity:0}
+.layer{position:absolute;left:0;top:0;width:604px;height:1264px;overflow:hidden;background:#0c0a12;visibility:hidden}
+.layer iframe{position:absolute;left:0;top:64px;width:390px;height:775px;border:0;transform:scale(1.548718);transform-origin:0 0;background:#0c0a12}
+/* dedo */
+#finger{position:absolute;z-index:40;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;opacity:0;
+ background:radial-gradient(circle,#fffffff0 0 28%,#ffffff70 55%,#ffffff26 72%);box-shadow:0 0 0 5px #ffffffcc,0 12px 34px #000a}
+.ripple{position:absolute;z-index:39;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:7px solid #fff;opacity:0}
+/* carrusel de diseños */
+#caro{position:absolute;inset:0;z-index:6;perspective:1800px}
+.mini{position:absolute;left:375px;top:650px;width:330px;height:690px;border-radius:54px;padding:12px;
+ background:linear-gradient(145deg,#4a4a58,#15151c 38%,#2c2c36 70%,#4a4a58);box-shadow:inset 0 0 0 2px #6a6a80,0 30px 80px #000d}
+.mini .ms{position:absolute;left:12px;top:12px;width:306px;height:666px;border-radius:43px;overflow:hidden;background:#0c0a12}
+.mini iframe{position:absolute;left:0;top:0;width:390px;height:849px;border:0;transform:scale(.784615);transform-origin:0 0}
+/* chat */
+.chat{position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#ffffff08 0 3px,transparent 4px) 0 0/70px 70px,radial-gradient(circle at 70% 70%,#ffffff06 0 5px,transparent 6px) 0 0/90px 90px,#0b141a;font-size:27px}
+.ch-head{position:absolute;left:0;right:0;top:0;height:170px;padding:78px 26px 0;display:flex;align-items:center;gap:18px;background:#1f2c34}
+.ch-head .back{font-size:52px;line-height:1;color:#aebac1;margin-top:-6px}
+.av{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font:800 32px 'Plus Jakarta Sans';background:linear-gradient(135deg,#ec4899,#f97316)}
+.ch-head b{display:block;font-size:30px}.ch-head small{display:block;color:#8696a0;font-size:22px;font-weight:500}
+.ch-body{position:absolute;left:0;right:0;top:170px;bottom:110px;padding:26px 24px;display:flex;flex-direction:column;gap:16px}
+.day{align-self:center;background:#1f2c34;color:#8696a0;font-size:20px;font-weight:700;padding:6px 16px;border-radius:10px}
+.bub{max-width:82%;padding:10px 12px 8px;border-radius:18px;line-height:1.35;font-weight:500;opacity:0;transform-origin:100% 100%}
+.bub.out{align-self:flex-end;background:#005c4b;border-top-right-radius:4px}
+.bub.in{align-self:flex-start;background:#1f2c34;border-top-left-radius:4px;transform-origin:0 100%}
+.bub p{padding:4px 6px}.bub u{color:#53bdeb;text-decoration:none;word-break:break-all;font-size:23px}
+.tm{display:block;text-align:right;font-style:normal;font-size:18px;color:#ffffff99;margin-top:2px}
+.lp{display:flex;gap:12px;background:#00000030;border-radius:12px;overflow:hidden;margin-bottom:6px}
+.lp-img{width:120px;flex:none;display:grid;place-items:center;font-size:60px;background:linear-gradient(135deg,#ef4444,#7c2d12)}
+.lp-t{padding:12px 10px 12px 0}.lp-t b{display:block;font-size:24px}.lp-t small{display:block;font-size:19px;color:#ffffffaa;margin-top:4px}
+.typing{align-self:flex-start;background:#1f2c34;border-radius:18px;padding:16px 20px;display:flex;gap:8px;opacity:0}
+.typing i{width:12px;height:12px;border-radius:50%;background:#8696a0}
+.ch-foot{position:absolute;left:0;right:0;bottom:0;height:110px;padding:18px 20px 30px;display:flex;gap:14px}
+.ch-foot .inpt{flex:1;background:#1f2c34;border-radius:30px;padding:0 26px;display:flex;align-items:center;color:#8696a0}
+.ch-foot .mic{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#00a884;font-size:28px}
+/* textos */
+.tx{position:absolute;left:0;right:0;text-align:center;z-index:20;opacity:0}
+.brand{top:100px}
+.brand svg{width:120px;height:120px;filter:drop-shadow(0 8px 24px #000a)}
+.brand h1{font:800 84px/1 'Plus Jakarta Sans';letter-spacing:-.03em;margin-top:6px;text-shadow:0 6px 24px #000c}.brand h1 span{color:#ef4444}
+.chips{top:120px;display:flex;justify-content:center;gap:14px}
+.chip{display:flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:800 30px 'Plus Jakarta Sans';background:#ffffff14;border:2px solid #ffffff26;color:#ffffffaa}
+.chip i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff22;font-size:24px}
+.chip.on{background:linear-gradient(135deg,#ef4444,#f97316);border-color:#fff6;color:#fff;box-shadow:0 10px 30px #ef444466}
+.chip.on i{background:#fff;color:#ef4444}
+.count{top:210px}
+.count b{display:block;font:800 300px/1 'Plus Jakarta Sans';letter-spacing:-.05em;background:linear-gradient(180deg,#fff3c4,#f5b301 55%,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px #f5b30155)}
+.count span{display:block;font:800 60px 'Plus Jakarta Sans';letter-spacing:.04em;margin-top:-6px;text-shadow:0 6px 20px #000}
+.music{top:600px}
+.music span{display:inline-block;padding:16px 34px;border-radius:999px;font:800 46px 'Plus Jakarta Sans';background:linear-gradient(135deg,#a855f7,#ec4899);box-shadow:0 12px 40px #a855f766}
+.label{top:130px}
+.label span{display:inline-block;padding:16px 34px;border-radius:999px;font:800 48px 'Plus Jakarta Sans';background:#000000a0;border:2px solid #ffffff30;box-shadow:0 10px 30px #0008}
+.end1{top:190px}
+.end1 b{display:block;font:800 250px/1 'Plus Jakarta Sans';letter-spacing:-.05em;background:linear-gradient(180deg,#fff3c4,#f5b301 60%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px #f5b30166)}
+.end1 span{display:block;font:800 150px/1 'Plus Jakarta Sans';letter-spacing:-.03em;text-shadow:0 8px 30px #000c}
+.end2{top:640px}
+.end2 span{display:inline-flex;align-items:center;gap:16px;padding:18px 40px;border-radius:999px;font:800 58px 'Plus Jakarta Sans';background:#16a34a;box-shadow:0 14px 40px #16a34a77}
+.end3{top:250px}
+.end3 h2{font:800 92px/1.05 'Plus Jakarta Sans';letter-spacing:-.02em;text-shadow:0 8px 30px #000c}
+.end3 .url{display:inline-block;margin-top:34px;padding:18px 34px;border-radius:24px;font:800 42px 'Plus Jakarta Sans';background:#fff;color:#16131d;box-shadow:0 14px 40px #0009}
+.end3 .ig{display:block;margin-top:30px;font:700 72px 'Dancing Script',cursive;color:#fde68a;text-shadow:0 4px 20px #000}
+.end4{top:170px}
+.end4 svg{width:250px;height:250px;filter:drop-shadow(0 12px 40px #ef444488)}
+.end4 h1{font:800 120px/1 'Plus Jakarta Sans';letter-spacing:-.03em;margin-top:6px;text-shadow:0 8px 30px #000c}.end4 h1 span{color:#ef4444}
+.end4 h2{display:inline-block;margin-top:26px;font:800 86px 'Plus Jakarta Sans';padding:12px 40px;border-radius:30px;background:linear-gradient(135deg,#ef4444,#f97316);box-shadow:0 14px 50px #ef444488}
+/* subtítulos */
+#sub{position:absolute;left:50px;right:50px;top:1585px;z-index:45;text-align:center;font:800 74px/1.12 'Plus Jakarta Sans';text-transform:uppercase;letter-spacing:-.01em}
+#sub .w{display:inline-block;margin:0 .13em;color:#fff;
+ text-shadow:-5px -5px 0 #000,5px -5px 0 #000,-5px 5px 0 #000,5px 5px 0 #000,0 -6px 0 #000,0 6px 0 #000,-6px 0 0 #000,6px 0 0 #000,0 12px 22px #000c}
+#sub .w.on{color:#ffd54a}
+#sub .w.key.on{color:#fff;background:#ef4444;border-radius:16px;padding:0 14px;text-shadow:0 4px 0 #0005}
+/* botón de vista previa */
+#play{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:#000a;color:#fff;font:800 22px 'Plus Jakarta Sans';cursor:pointer;border:0}
+#play span{padding:18px 30px;border-radius:999px;background:#ef4444}
+#end{position:fixed;left:0;right:0;bottom:6%;z-index:99;display:none;justify-content:center;gap:12px}
+#end button,#end a{font:800 17px 'Plus Jakarta Sans',sans-serif;color:#fff;border:0;border-radius:999px;padding:14px 22px;background:#ffffff26;backdrop-filter:blur(8px);text-decoration:none;cursor:pointer}
+#end a{background:#ef4444}
+</style>
+</head>
+<body>
+<div id="v">
+ <canvas id="bg" width="1080" height="1920"></canvas>
+
+ <div class="tx brand" id="tBrand"><svg viewBox="0 0 64 64" id="logo1"></svg><h1>Navi<span>Dedica</span></h1></div>
+ <div class="tx chips" id="tChips"><div class="chip"><i>1</i>Nombre</div><div class="chip"><i>2</i>Color</div><div class="chip"><i>3</i>Diseño</div><div class="chip"><i>4</i>Enviar</div></div>
+ <div class="tx count" id="tCount"><b id="num">1</b><span>DISEÑOS ANIMADOS</span></div>
+ <div class="tx music" id="tMusic"><span>🎵 + MÚSICA</span></div>
+ <div class="tx label" id="tLabel"><span id="labelTxt">👀 Así lo recibe</span></div>
+ <div class="tx end1" id="tEnd1"><b>100%</b><span>GRATIS</span></div>
+ <div class="tx end2" id="tEnd2"><span>✓ SIN REGISTRO</span></div>
+ <div class="tx end3" id="tEnd3"><h2>🔗 LINK EN<br>MI PERFIL</h2><span class="url">navidad-dedicatorias.vercel.app</span><span class="ig">@fabricio_rcp</span></div>
+ <div class="tx end4" id="tEnd4"><svg viewBox="0 0 64 64" id="logo2"></svg><h1>Navi<span>Dedica</span></h1><h2>¡CRÉALA YA! 🎄</h2></div>
+
+ <div id="caro"></div>
+
+ <div class="phone" id="phone">
+  <div class="scr" id="scr">
+   <div class="status"><span>9:41</span><span><svg viewBox="0 0 120 40"><rect x="0" y="26" width="10" height="12" rx="2"/><rect x="15" y="19" width="10" height="19" rx="2"/><rect x="30" y="11" width="10" height="27" rx="2"/><rect x="45" y="3" width="10" height="35" rx="2"/><rect x="68" y="6" width="42" height="28" rx="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="72" y="10" width="30" height="20" rx="4"/><rect x="112" y="15" width="5" height="10" rx="2"/></svg></span></div>
+   <div class="island"></div>
+   <div class="layer" id="L-chat">
+    <div class="chat">
+     <div class="ch-head"><span class="back">‹</span><div class="av">M</div><div><b>María 💝</b><small id="chs">en línea</small></div></div>
+     <div class="ch-body">
+      <div class="day">HOY</div>
+      <div class="bub out" id="b1"><div class="lp"><div class="lp-img">🎁</div><div class="lp-t"><b>Una sorpresa para María 🎄</b><small>navidad-dedicatorias.vercel.app</small></div></div>
+       <p>🎄 ¡Tengo una sorpresa para ti! Ábrela aquí 👇<br><u>navidad-dedicatorias.vercel.app/?d=regalo&amp;n=María</u></p><i class="tm">21:24 <span id="tick">✓✓</span></i></div>
+      <div class="typing" id="typ"><i></i><i></i><i></i></div>
+      <div class="bub in" id="b2"><p>😱❤️ ¡¿Para mí?! Ya la abro</p><i class="tm">21:24</i></div>
+     </div>
+     <div class="ch-foot"><div class="inpt">Mensaje</div><div class="mic">➤</div></div>
+    </div>
+   </div>
+   <div class="flash" id="flash"></div>
+   <div class="glare"></div>
+  </div>
+ </div>
+
+ <div class="ripple" id="ripple"></div>
+ <div id="finger"></div>
+ <div id="sub"></div>
+</div>
+<button id="play"><span>▶ Ver video</span></button>
+<div id="end"><button onclick="location.reload()">↻ Ver otra vez</button><a href="/#crear">🎁 Crear la mía</a></div>
+<audio id="aVoz" src="voz.mp3" preload="auto"></audio>
+<audio id="aFondo" src="../music/t-esfera.mp3" preload="auto"></audio>
+
+<script>
+'use strict';
+// ================= configuración =================
+const Q = new URLSearchParams(location.search), CAPTURE = Q.has('capture');
+const DUR = 30, SITE = '/';
+const S = 604 / 390, SX = 238, SY = 332;                 // pantalla del teléfono: escala y origen del iframe
+const $ = s => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eOut = k => 1 - Math.pow(1 - k, 3), eIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eBack = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// logo (árbol con corazón)
+const LOGO = [['#f5b301','M32 3L34 8H39L35 11L36.5 16L32 13L27.5 16L29 11L25 8H30Z'],['#22c55e','M32 14L20 30H44Z'],['#16a34a','M32 22L14 42H50Z'],
+ ['#15803d','M32 32L8 56H56Z'],['#7c4a24','M28 56H36V63H28Z'],['#ef4444','M32 50l-6.5-6.5a3.8 3.8 0 0 1 6.5-4.6a3.8 3.8 0 0 1 6.5 4.6z']];
+for (const id of ['logo1', 'logo2']) $('#' + id).innerHTML = LOGO.map(([f, d]) => `<path fill="${f}" d="${d}"/>`).join('');
+
+// ================= subtítulos (tiempos sacados de la voz) =================
+const SEGS = [[0.14,1.98,'¿Quieres sorprender a alguien esta Navidad…'],[2.24,2.96,'con su nombre?'],[3.56,4.78,'Entra a NaviDedica,'],
+ [5.1,6.12,'escribe su nombre,'],[6.3,7.22,'elige un color…'],[7.5,10.66,'y escoge entre 12 diseños animados, con música.'],
+ [11.3,12.3,'Le das a Generar'],[12.56,14.9,'y se lo mandas por WhatsApp en un toque.'],[15.54,16.52,'Y cuando lo abra…'],
+ [16.92,18.16,'regalos que explotan,'],[18.62,19.14,'cartas,'],[19.46,20.6,'fuegos artificiales…'],[20.96,22.36,'y su nombre brillando.'],
+ [23.08,25.42,'Totalmente gratis y sin registro.'],[26.06,27.54,'El link está en mi perfil.'],[28.04,28.82,'¡Créala ya!']];
+const KEYS = /^(nombre|navidad|navidedica|color|12|diseños|música|generar|whatsapp|gratis|registro|perfil|ya)/i;
+const CHUNKS = [];
+for (const [a, b, txt] of SEGS) {
+  const words = txt.split(' '), w = words.map(x => x.length + 2), tot = w.reduce((p, q) => p + q, 0);
+  let acc = a; const timed = words.map((x, i) => { const s = acc; acc += (b - a) * w[i] / tot; return {x, s, e: acc}; });
+  const n = Math.ceil(words.length / 4), per = Math.ceil(words.length / n);
+  for (let i = 0; i < words.length; i += per) CHUNKS.push(timed.slice(i, i + per));
+}
+CHUNKS.forEach((c, i) => { c.a = c[0].s - .06; const nx = CHUNKS[i + 1]; c.b = nx && nx[0].s - c[c.length - 1].e < .6 ? nx[0].s - .06 : c[c.length - 1].e + .35; });
+window.__chunks = CHUNKS.map(c => ({a: c.a, b: c.b, text: c.map(w => w.x).join(' ')}));
+let subShown = -1;
+function renderSub(t) {
+  const i = CHUNKS.findIndex(c => t >= c.a && t < c.b), sub = $('#sub');
+  sub.style.top = t >= 22.9 ? '790px' : '1585px';
+  if (i !== subShown) {
+    subShown = i; sub.innerHTML = '';
+    if (i >= 0) for (const w of CHUNKS[i]) { const s = document.createElement('span'); s.className = 'w' + (KEYS.test(w.x.replace(/[¿¡]/g, '')) ? ' key' : ''); s.textContent = w.x; sub.append(s); }
+  }
+  if (i < 0) return;
+  const c = CHUNKS[i], k = eBack(prog(t, c.a, c.a + .18));
+  sub.style.transform = `scale(${lerp(.75, 1, k)})`; sub.style.opacity = prog(t, c.a, c.a + .08);
+  [...sub.children].forEach((s, j) => { const on = t >= c[j].s - .03; s.classList.toggle('on', on && t < c[j].e + .25 || on && j === c.length - 1);
+    const pk = prog(t, c[j].s - .03, c[j].s + .12); s.style.transform = on ? `scale(${1 + .14 * Math.sin(pk * Math.PI)}) rotate(${s.classList.contains('key') ? -2 : 0}deg)` : 'none'; });
+}
+
+// ================= iframes con la web real =================
+const FR = {};
+function frame(k, src, start, host, mini) {
+  const f = document.createElement('iframe'); f.setAttribute('scrolling', 'no');
+  const o = FR[k] = {f, src: SITE + src + (CAPTURE ? (src ? '&' : '?') + 'vclock=1' : ''), start, loaded: false, mini};
+  f.onload = () => { o.loaded = true; try { f.contentDocument.documentElement.style.scrollBehavior = 'auto'; } catch (e) {} };
+  host.append(f); if (CAPTURE) f.src = o.src;
+  return o;
+}
+function layer(k) { const l = document.createElement('div'); l.className = 'layer'; l.id = 'L-' + k; $('#scr').insertBefore(l, $('#L-chat')); return l; }
+const C = (d, n, c, extra = '') => `?d=${d}&n=${encodeURIComponent(n)}&c=${c}&de=Fabricio${extra}`;
+frame('arbol', C('arbol', 'María', 'rojo', '&preview=1'), 0, layer('arbol'));
+frame('web', '', 3.0, layer('web'));
+frame('regalo', C('regalo', 'María', 'rosa', '&s=no'), 14.9, layer('regalo'));
+frame('carta', C('carta', 'María', 'rojo', '&preview=1'), 16.5, layer('carta'));
+frame('fuegos', C('fuegos', 'María', 'rosa', '&preview=1'), 17.6, layer('fuegos'));
+frame('luces', C('luces', 'María', 'morado', '&preview=1'), 19.4, layer('luces'));
+frame('pueblo', C('pueblo', 'María', 'dorado', '&preview=1'), 21.6, layer('pueblo'));
+$('#scr').append($('#L-chat'));   // el chat queda encima del sitio
+const MINIS = [['noche','Camila','rojo'],['cubos','Diego','verde'],['muneco','Lucía','rosa'],['adviento','Mateo','dorado'],['nieve','Sofía','hielo'],['dibujo','Andrés','morado']];
+MINIS.forEach(([d, n, c], i) => { const m = document.createElement('div'); m.className = 'mini'; const ms = document.createElement('div'); ms.className = 'ms'; m.append(ms); $('#caro').append(m);
+  frame('m' + i, C(d, n, c, '&preview=1'), 7.0, ms, m); });
+
+const D = k => { try { return FR[k].f.contentDocument; } catch (e) { return null; } };
+const Wn = k => FR[k].f.contentWindow;
+function at(k, sel, fx = .5, fy = .5) {
+  const e = D(k) && D(k).querySelector(sel); if (!e) return null;
+  const r = e.getBoundingClientRect(); return {x: SX + (r.left + r.width * fx) * S, y: SY + (r.top + r.height * fy) * S};
+}
+const abs = (k, sel) => { const e = D(k) && D(k).querySelector(sel); return e ? e.getBoundingClientRect().top + Wn(k).scrollY : 0; };
+const P = (x, y) => () => ({x, y});
+
+// ================= pantallas del teléfono y transiciones =================
+// [capa, desde, hasta, transición de entrada]
+const SHOW = [['arbol',0,3.4,'pop'],['web',3.4,13.2,'slide'],['chat',13.2,15.2,'circle'],['regalo',15.2,18.4,'up'],
+ ['carta',18.4,19.35,'flash'],['fuegos',19.35,20.95,'slide'],['luces',20.95,22.9,'circle'],['pueblo',22.9,30.5,'flash']];
+let lastTap = {x: 540, y: 900};
+function renderLayers(t) {
+  let flash = 0;
+  SHOW.forEach(([k, a, b, tr], i) => {
+    const l = $('#L-' + k), nx = SHOW[i + 1], vis = t >= a && t < (nx ? nx[1] + .5 : b);
+    l.style.visibility = vis ? 'visible' : 'hidden'; l.style.zIndex = i + 1;
+    if (!vis) return;
+    const p = eOut(prog(t, a, a + .42)); let tf = 'none', op = 1, clip = 'none';
+    if (tr === 'pop') { tf = `scale(${lerp(1.15, 1, p)})`; op = p; }
+    if (tr === 'slide') tf = `translateX(${lerp(100, 0, p)}%)`;
+    if (tr === 'up') tf = `translateY(${lerp(100, 0, p)}%)`;
+    if (tr === 'circle') { const cx = lastTap.x - SX, cy = lastTap.y - SY + 64; clip = `circle(${lerp(0, 150, p)}% at ${cx}px ${cy}px)`; }
+    if (tr === 'flash') flash = Math.max(flash, 1 - prog(t, a, a + .35));
+    if (t < a + .42 && i > 0) { l.style.transform = tf; l.style.opacity = op; l.style.clipPath = clip; }
+    else { l.style.transform = 'none'; l.style.opacity = 1; l.style.clipPath = 'none'; }
+  });
+  $('#flash').style.opacity = flash * .9;
+}
+
+// movimiento del teléfono principal
+function renderPhone(t) {
+  let x = 0, y = 0, sc = 1, rot = 0, ry = 0;
+  const pin = eBack(prog(t, 0, .8)); y += lerp(700, 0, pin); sc *= lerp(.75, 1, pin); rot += lerp(-10, 0, pin);
+  const out = eIO(prog(t, 7.45, 7.95)), back = eOut(prog(t, 10.55, 11.0));
+  x = t < 10.55 ? lerp(0, -1150, out) : lerp(1150, 0, back);       // sale a la izquierda y vuelve por la derecha
+  rot += t < 10.55 ? -14 * out : 14 * (1 - back);
+  for (const c of [15.2, 18.4, 19.35, 20.95]) { const k = prog(t, c, c + .3); if (k > 0 && k < 1) sc *= 1 + .05 * Math.sin(k * Math.PI); }   // "golpe" en cada corte
+  const e = eIO(prog(t, 22.9, 23.6)); sc *= lerp(1, .56, e); y += lerp(0, 420, e); ry += lerp(0, -16, e); rot += lerp(0, 3, e);
+  const idle = (t < 3.4 || t > 23) ? 1 : 0; y += idle * Math.sin(t * 1.6) * 10; rot += idle * Math.sin(t * 1.1) * .8;
+  $('#phone').style.transform = `perspective(2200px) translate(${x}px,${y}px) scale(${sc}) rotate(${rot}deg) rotateY(${ry}deg)`;
+  const glow = t < 3.4 ? '#ef4444' : t < 13.2 ? '#f97316' : t < 15.2 ? '#22c55e' : t < 18.4 ? '#ec4899' : t < 20.95 ? '#f5b301' : t < 22.9 ? '#a855f7' : '#38bdf8';
+  $('#phone').style.setProperty('--glow', glow + '77');
+}
+
+// carrusel de 6 diseños en vivo
+function renderCaro(t) {
+  const vis = t > 7.4 && t < 11.1; $('#caro').style.visibility = vis ? 'visible' : 'hidden'; if (!vis) return;
+  const enter = eOut(prog(t, 7.45, 8.0)), leave = eIO(prog(t, 10.5, 11.0));
+  MINIS.forEach((_, i) => {
+    const m = FR['m' + i].mini, p = i - (t - 7.7) * 1.45 - .3 + (1 - enter) * 3 - leave * 3;
+    const ap = Math.abs(p); m.style.visibility = ap < 2.6 ? 'visible' : 'hidden';
+    m.style.transform = `translateX(${p * 360}px) translateY(${ap * 40}px) rotateY(${clamp(-p * 28, -60, 60)}deg) scale(${1.12 - Math.min(.35, ap * .16)})`;
+    m.style.zIndex = 100 - Math.round(ap * 10); m.style.opacity = clamp(2.6 - ap);
+  });
+}
+
+// textos grandes
+function show(id, a, b, how = 'pop', inD = .35, outD = .25) {
+  const el = $('#' + id), t = T; const pi = prog(t, a, a + inD), po = prog(t, b - outD, b), on = t >= a && t < b;
+  el.style.visibility = on ? 'visible' : 'hidden'; if (!on) return 0;
+  const k = how === 'stamp' ? eBack(pi) : eOut(pi);
+  let tf = how === 'stamp' ? `scale(${lerp(2.2, 1, k)}) rotate(${lerp(-12, -3, k)}deg)` : how === 'up' ? `translateY(${lerp(80, 0, k)}px)` : `scale(${lerp(.6, 1, eBack(pi))})`;
+  tf += ` translateY(${-po * 60}px)`; el.style.transform = tf; el.style.opacity = Math.min(pi * 2, 1) * (1 - po); return 1;
+}
+let T = 0, lastNum = 0;
+function renderTexts(t) {
+  show('tBrand', .35, 3.4);
+  if (show('tChips', 3.45, 15.2, 'up')) {
+    const lit = [5.35, 6.6, 8.7, 12.9];
+    [...$('#tChips').children].forEach((c, i) => { c.classList.toggle('on', t >= lit[i]); const k = prog(t, lit[i], lit[i] + .3); c.style.transform = `scale(${1 + .18 * Math.sin(k * Math.PI)})`; });
+  }
+  if (show('tCount', 7.75, 10.9)) {
+    const n = Math.round(clamp(1 + (t - 8.0) / 1.5 * 11, 1, 12)); $('#num').textContent = n;
+    if (n !== lastNum) { lastNum = n; $('#num').dataset.at = t; }
+    const k = prog(t, +$('#num').dataset.at, +$('#num').dataset.at + .15); $('#num').style.transform = `scale(${1 + .12 * Math.sin(k * Math.PI) * (n < 12 ? 1 : 2.5)})`;
+  }
+  show('tMusic', 9.95, 10.9, 'stamp');
+  if (show('tLabel', 15.3, 22.85, 'up')) {
+    const L = [[15.3, '👀 Así lo recibe María'], [16.9, '🎁 Regalos que explotan'], [18.4, '💌 Cartas'], [19.35, '🎆 Fuegos artificiales'], [20.95, '✨ Su nombre brillando']];
+    let j = 0; L.forEach(([a], i) => { if (t >= a) j = i; }); $('#labelTxt').textContent = L[j][1];
+    const k = prog(t, L[j][0], L[j][0] + .3); $('#labelTxt').style.transform = `scale(${lerp(.7, 1, eBack(k))})`;
+  }
+  show('tEnd1', 23.05, 25.95, 'stamp');
+  show('tEnd2', 24.25, 25.95, 'stamp');
+  show('tEnd3', 25.95, 27.9, 'up');
+  if (show('tEnd4', 27.9, 30.5, 'stamp')) $('#tEnd4 h2').style.transform = `translateY(${Math.abs(Math.sin((t - 28.3) * 4.2)) * -18}px) rotate(-2deg)`;
+}
+
+// chat
+function renderChat(t) {
+  const b1 = eBack(prog(t, 13.45, 13.75)), b2 = eBack(prog(t, 14.8, 15.05)), ty = t > 14.3 && t < 14.8;
+  $('#b1').style.opacity = clamp(b1 * 2); $('#b1').style.transform = `scale(${lerp(.5, 1, b1)})`;
+  $('#tick').style.color = t > 14.2 ? '#53bdeb' : '#ffffff99';
+  $('#typ').style.opacity = ty ? 1 : 0; $('#typ').style.display = t > 14.8 ? 'none' : 'flex';
+  [...$('#typ').children].forEach((d, i) => d.style.transform = `translateY(${-6 * Math.max(0, Math.sin(t * 12 - i))}px)`);
+  $('#chs').textContent = ty ? 'escribiendo…' : 'en línea';
+  $('#b2').style.opacity = clamp(b2 * 2); $('#b2').style.transform = `scale(${lerp(.5, 1, b2)})`;
+}
+
+// ================= dedo: recorrido y toques =================
+const FINGER = [
+  [3.95, P(940, 1700)], [4.4, () => at('web', '.ctas .btn-red')], [4.75, () => at('web', '.ctas .btn-red')], [5.05, () => at('web', '#fTo', .3)],
+  [6.25, () => at('web', '#fTo', .3)], [6.5, () => at('web', '#swatches label:nth-child(5) span')], [6.9, () => at('web', '#swatches label:nth-child(5) span')], [7.25, P(960, 1700)],
+  [11.0, P(960, 1700)], [11.45, () => at('web', '#genBtn')], [11.9, () => at('web', '#genBtn')], [12.7, () => at('web', '#waBtn')], [12.95, () => at('web', '#waBtn')], [13.25, P(960, 1700)],
+  [15.75, P(960, 1700)], [16.15, () => at('regalo', '#openBtn')], [16.45, () => at('regalo', '#openBtn')], [16.85, () => at('regalo', '.gift', .5, .55)], [17.9, () => at('regalo', '.gift', .5, .55)], [18.3, P(960, 1700)],
+  [19.45, P(960, 1700)], [19.7, () => ({x: SX + 130 * S, y: SY + 220 * S})], [20.05, () => ({x: SX + 130 * S, y: SY + 220 * S})], [20.25, () => ({x: SX + 270 * S, y: SY + 160 * S})], [20.6, P(960, 1700)]];
+const FVIS = [[3.95, 7.25], [11.0, 13.25], [15.75, 18.3], [19.45, 20.6]];
+const TAPS = [4.5, 5.12, 6.6, 11.6, 12.85, 16.25, 16.95, 17.35, 17.75, 19.72, 20.27];
+const cache = {};
+function fingerPos(t) {
+  let i = FINGER.findIndex((p, j) => t >= p[0] && (!FINGER[j + 1] || t < FINGER[j + 1][0])); if (i < 0) i = 0;
+  if (!cache[i]) cache[i] = FINGER[i][1]() || {x: 960, y: 1700};
+  const nx = FINGER[i + 1]; if (!nx) return cache[i];
+  const to = nx[1]() || cache[i], k = eIO(prog(t, FINGER[i][0], nx[0]));
+  return {x: lerp(cache[i].x, to.x, k), y: lerp(cache[i].y, to.y, k)};
+}
+function renderFinger(t) {
+  const vis = FVIS.some(([a, b]) => t >= a && t <= b), f = $('#finger');
+  f.style.opacity = vis ? Math.min(1, ...FVIS.filter(([a, b]) => t >= a && t <= b).map(([a, b]) => Math.min((t - a) / .15, (b - t) / .15))) : 0;
+  if (!vis) { $('#ripple').style.opacity = 0; return; }
+  const p = fingerPos(t); let press = 1, rip = null;
+  for (const tp of TAPS) { const k = (t - tp) / .45; if (k > -.15 && k < 1) { press = k < 0 ? 1 - .15 * (1 + k / .15) : k < .2 ? .85 + .75 * k : 1; if (k >= 0) rip = k; } }
+  f.style.transform = `translate(${p.x}px,${p.y}px) scale(${press})`;
+  const r = $('#ripple'); if (rip != null) { r.style.opacity = 1 - rip; r.style.transform = `translate(${p.x}px,${p.y}px) scale(${1 + rip * 1.6})`; lastTap = p; } else r.style.opacity = 0;
+}
+
+// ================= acciones sobre la web (una sola vez, en orden) =================
+const ev = (k, el, type) => el && el.dispatchEvent(new (Wn(k).Event)(type, {bubbles: true}));
+const ACTIONS = [
+  [5.12, () => { const e = D('web').querySelector('#fTo'); e && e.focus({preventScroll: true}); }],
+  [6.6, () => { const e = D('web').querySelector('#swatches label:nth-child(5) input'); e && e.click(); }],
+  [7.3, () => { const e = D('web').querySelector('#fTo'); e && e.blur(); }],
+  [9.0, () => { const it = [...D('web').querySelectorAll('#dlist > *')].find(x => /Regalo/.test(x.textContent)); it && it.click(); }],
+  [11.6, () => { const b = D('web').querySelector('#genBtn'); b && b.click(); }],
+  [11.62, () => D('web').querySelectorAll('input').forEach(i => { i.value = i.value.replace(/^https?:\/\/[^/]+\/navidad-dedicatorias\//, 'https://navidad-dedicatorias.vercel.app/'); })],
+  [16.25, () => { const b = D('regalo').querySelector('#openBtn'); b && b.click(); }],
+  [16.8, () => { const e = D('carta').querySelector('.env'); e && e.click(); }],
+  [16.95, () => { const g = D('regalo').querySelector('.gift'); g && g.click(); }],
+  [17.35, () => { const g = D('regalo').querySelector('.gift'); g && g.click(); }],
+  [17.75, () => { const g = D('regalo').querySelector('.gift'); g && g.click(); }],
+  [19.72, () => tapFire(130, 220)], [20.27, () => tapFire(270, 160)]];
+function tapFire(x, y) { const st = D('fuegos') && D('fuegos').querySelector('#stage'); st && st.dispatchEvent(new (Wn('fuegos').PointerEvent)('pointerdown', {clientX: x, clientY: y, bubbles: true})); }
+let actI = 0;
+// desplazamientos de la web: [desde, hasta, posición final]
+const SCROLLS = [[4.55, 5.0, () => abs('web', '#fTo') - 130], [9.1, 9.11, () => abs('web', '#genBtn') - 380], [11.85, 12.4, () => abs('web', '#waBtn') - 330]];
+const scrollFrom = {};
+function renderWeb(t) {
+  while (actI < ACTIONS.length && t >= ACTIONS[actI][0]) { try { ACTIONS[actI][1](); } catch (e) { console.error(e); } actI++; }
+  const w = FR.web.loaded && Wn('web'); if (!w) return;
+  SCROLLS.forEach(([a, b, to], i) => { if (t < a) return; if (scrollFrom[i] == null) scrollFrom[i] = {from: w.scrollY, to: to()};
+    if (!scrollFrom[i].done) w.scrollTo(0, lerp(scrollFrom[i].from, scrollFrom[i].to, eIO(prog(t, a, b))));
+    if (t > b) scrollFrom[i].done = true; });   // aunque se salten fotogramas, siempre llega al destino
+  if (t >= 5.2 && t <= 6.3) {       // se escribe "María"
+    const e = D('web').querySelector('#fTo'), v = 'María'.slice(0, clamp(Math.floor((t - 5.2) / .15) + 1, 0, 5));
+    if (e && e.value !== v) { e.value = v; ev('web', e, 'input'); }
+  }
+}
+
+// ================= fondo: luces, nieve, guirnalda y confeti =================
+const bg = $('#bg').getContext('2d'), R = rng(7);
+const BOKEH = Array.from({length: 34}, () => ({x: R() * 1080, y: R() * 1920, r: 30 + R() * 90, s: 10 + R() * 30, c: ['#ef4444', '#f5b301', '#22c55e', '#38bdf8', '#ec4899', '#a855f7'][R() * 6 | 0], f: R() * 6, a: .08 + R() * .14}));
+const FLAKES = Array.from({length: 170}, () => ({x: R() * 1080, y: R() * 1980, r: 1.5 + R() * 4, v: 60 + R() * 120, w: .5 + R() * 1.2, ph: R() * 6}));
+const BURSTS = [[23.05, 540, 420, 110], [24.25, 540, 690, 60], [28.0, 540, 330, 220]].map(([t0, x, y, n], bi) => {
+  const r = rng(100 + bi); return {t0, p: Array.from({length: n}, () => ({x, y, vx: (r() - .5) * 1800, vy: -500 - r() * 1300, rot: r() * 6, vr: (r() - .5) * 14, c: ['#ef4444', '#f5b301', '#22c55e', '#38bdf8', '#ec4899', '#ffffff'][r() * 6 | 0], w: 10 + r() * 12}))};
+});
+function renderBg(t) {
+  const sky = t < 3.4 ? ['#3b0d1e', '#0b0714'] : t < 15.2 ? ['#2b0f2e', '#090614'] : t < 22.9 ? ['#14123b', '#05040f'] : ['#3b1015', '#0a0610'];
+  const g = bg.createRadialGradient(540, 300, 50, 540, 700, 1500); g.addColorStop(0, sky[0]); g.addColorStop(1, sky[1]);
+  bg.fillStyle = g; bg.fillRect(0, 0, 1080, 1920);
+  bg.globalCompositeOperation = 'lighter';
+  for (const b of BOKEH) { const y = ((b.y - t * b.s) % 2100 + 2100) % 2100 - 90, rg = bg.createRadialGradient(b.x, y, 0, b.x, y, b.r);
+    rg.addColorStop(0, b.c); rg.addColorStop(1, 'transparent'); bg.globalAlpha = b.a * (.6 + .4 * Math.sin(t * 1.3 + b.f)); bg.fillStyle = rg; bg.fillRect(b.x - b.r, y - b.r, b.r * 2, b.r * 2); }
+  bg.globalCompositeOperation = 'source-over'; bg.fillStyle = '#fff';
+  for (const f of FLAKES) { const y = (f.y + t * f.v) % 1980 - 30, x = f.x + Math.sin(t * f.w + f.ph) * 26; bg.globalAlpha = .55; bg.beginPath(); bg.arc(x, y, f.r, 0, 7); bg.fill(); }
+  // guirnalda de luces arriba
+  bg.globalAlpha = 1; bg.strokeStyle = '#2f5d3a'; bg.lineWidth = 4; bg.beginPath();
+  for (let x = 0; x <= 1080; x += 120) { bg.moveTo(x, 26); bg.quadraticCurveTo(x + 60, 70, x + 120, 26); } bg.stroke();
+  for (let i = 0; i < 9; i++) { const x = i * 120 + 60, c = ['#ef4444', '#f5b301', '#22c55e', '#38bdf8', '#ec4899'][i % 5], on = .45 + .55 * Math.abs(Math.sin(t * 2.2 + i * 1.3));
+    bg.globalAlpha = on; bg.shadowColor = c; bg.shadowBlur = 30 * on; bg.fillStyle = c; bg.beginPath(); bg.ellipse(x, 62, 11, 16, 0, 0, 7); bg.fill(); }
+  bg.shadowBlur = 0;
+  for (const B of BURSTS) { const dt = t - B.t0; if (dt < 0 || dt > 3) continue;
+    for (const p of B.p) { const x = p.x + p.vx * dt * .9, y = p.y + p.vy * dt + 1100 * dt * dt; bg.globalAlpha = clamp((3 - dt) / .6);
+      bg.save(); bg.translate(x, y); bg.rotate(p.rot + p.vr * dt); bg.fillStyle = p.c; bg.fillRect(-p.w / 2, -p.w / 4, p.w, p.w / 2 * Math.cos(p.rot + dt * 9)); bg.restore(); } }
+  bg.globalAlpha = 1;
+  const vg = bg.createRadialGradient(540, 960, 600, 540, 960, 1250); vg.addColorStop(0, 'transparent'); vg.addColorStop(1, '#000a'); bg.fillStyle = vg; bg.fillRect(0, 0, 1080, 1920);
+}
+
+// ================= render de un instante =================
+function render(t) {
+  T = t;
+  renderBg(t); renderWeb(t); renderLayers(t); renderPhone(t); renderCaro(t); renderTexts(t); renderChat(t); renderFinger(t); renderSub(t);
+}
+
+// --- modo grabación: el grabador avanza el tiempo y toma una foto por fotograma ---
+window.__ready = () => Object.values(FR).every(o => o.loaded) && document.fonts.status === 'loaded';
+window.__frame = t => {
+  const dt = 1000 / 60;                                     // 2 pasos de 60 Hz por fotograma (30 fps)
+  for (let s = 0; s < 2; s++) for (const o of Object.values(FR)) {
+    const w = o.f.contentWindow; if (w && w.__advance) w.__advance(t >= o.start ? dt : 0);
+  }
+  render(t);
+};
+
+// --- modo vista previa: en tiempo real y con audio ---
+function fit() { const k = Math.min(innerWidth / 1080, innerHeight / 1920); $('#v').style.transform = `translate(${(innerWidth - 1080 * k) / 2}px,${(innerHeight - 1920 * k) / 2}px) scale(${k})`; }
+fit(); addEventListener('resize', fit);
+if (CAPTURE) { $('#play').remove(); render(0); }
+else {
+  const from = +(Q.get('t') || 0);
+  render(from);
+  $('#play').onclick = () => {
+    $('#play').remove();
+    const v = $('#aVoz'), m = $('#aFondo'); m.volume = .16; v.currentTime = from; m.currentTime = from; v.play(); m.play();
+    const t0 = performance.now() - from * 1000;
+    const tick = () => { const t = (performance.now() - t0) / 1000;
+      for (const o of Object.values(FR)) if (!o.f.src && t >= o.start - 1.6) o.f.src = o.src;
+      render(Math.min(t, DUR)); if (t < DUR) requestAnimationFrame(tick); else { m.pause(); $('#end').style.display = 'flex'; } };
+    for (const o of Object.values(FR)) if (o.start - 1.6 <= from) o.f.src = o.src;
+    requestAnimationFrame(tick);
+  };
+}
+</script>
+</body>
+</html>
