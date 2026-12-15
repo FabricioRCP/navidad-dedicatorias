@@ -2,3 +2,4 @@
 navidad music
 node_modules
 out
+.env*

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visitas · NaviDedica</title>
+<link rel="icon" href="../logo-icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:24px;font-family:'Plus Jakarta Sans',sans-serif;color:#fff;
+ background:radial-gradient(circle at 50% 0,#4a1022,transparent 60%),#0b0714}
+.card{width:100%;max-width:360px;text-align:center;padding:34px 26px;border-radius:28px;background:#ffffff0d;border:1px solid #ffffff1f}
+img{width:64px}
+h1{font-size:24px;margin:10px 0 22px}
+form{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid #ffffff2e;background:#00000040;color:#fff;font:800 20px 'Plus Jakarta Sans';letter-spacing:.3em;text-align:center}
+button{padding:14px 20px;border:0;border-radius:14px;font:800 16px 'Plus Jakarta Sans';color:#fff;background:linear-gradient(135deg,#ef4444,#f97316);cursor:pointer}
+.err{color:#fca5a5;font-size:14px;margin-top:14px;min-height:20px}
+.n{font-size:84px;font-weight:800;line-height:1;background:linear-gradient(180deg,#fff3c4,#f5b301 60%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+.l{margin-top:8px;color:#ffffffb3}
+.s{margin-top:18px;font-size:12px;color:#ffffff66}
+a{color:#ffffff80;font-size:13px;display:inline-block;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="card">
+ <img src="../logo-icon.svg" alt="">
+ <h1>Visitas de NaviDedica</h1>
+ <form id="f"><input id="k" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="Contraseña" required><button>Ver</button></form>
+ <p class="err" id="e"></p>
+ <div id="r" hidden><div class="n" id="n">0</div><p class="l">personas han entrado a la web</p><p class="s">Se actualiza solo cada 30 s</p></div>
+ <a href="/">← Volver a la web</a>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let clave = sessionStorage.getItem('nd_clave'), timer;
+async function ver() {
+  const r = await fetch('/api/visitas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({clave})}).catch(() => null);
+  if (!r || !r.ok) { $('#e').textContent = r && r.status === 401 ? 'Contraseña incorrecta' : 'No se pudo cargar, intenta de nuevo'; sessionStorage.removeItem('nd_clave'); return; }
+  const {personas} = await r.json();
+  sessionStorage.setItem('nd_clave', clave);
+  $('#f').hidden = true; $('#e').textContent = ''; $('#r').hidden = false;
+  $('#n').textContent = personas.toLocaleString('es');
+  clearTimeout(timer); timer = setTimeout(ver, 30000);
+}
+$('#f').onsubmit = e => { e.preventDefault(); clave = $('#k').value; ver(); };
+if (clave) ver();
+</script>
+</body>
+</html>

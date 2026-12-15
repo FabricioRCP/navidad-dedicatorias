@@ -556,6 +556,9 @@ document.querySelectorAll('.logo-ico').forEach(e=>e.innerHTML='<svg viewBox="0 0
 
 // Datos de la tarjeta: del archivo descargado (window.CARD) o de la URL.
 const P = new URLSearchParams(location.search);
+// Contador: suma 1 la primera vez que este dispositivo entra (no en iframes ni en el archivo descargado).
+try{if(window.top===window&&!window.CARD&&location.protocol==='https:'&&!localStorage.getItem('nd_v')){localStorage.setItem('nd_v','1');
+ fetch('/api/visitas',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"accion":"nueva"}',keepalive:true}).catch(()=>{})}}catch(e){}
 const RAW = window.CARD || (P.has('n') ? Object.fromEntries(P) : null);
 
 if (RAW) showCard(RAW); else initLanding();
