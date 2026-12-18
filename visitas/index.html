@@ -22,6 +22,10 @@ button{padding:14px 20px;border:0;border-radius:14px;font:800 16px 'Plus Jakarta
 .l{margin-top:8px;color:#ffffffb3}
 .s{margin-top:18px;font-size:12px;color:#ffffff66}
 a{color:#ffffff80;font-size:13px;display:inline-block;margin-top:22px}
+.rf{margin-top:22px;padding:14px;border-radius:16px;background:#ef44441a;border:1px solid #ef444455;text-align:left;font-size:14px;line-height:1.5}
+.rf b{color:#fca5a5}
+.flag{margin-top:12px;padding:14px;border-radius:16px;background:#22c55e14;border:1px dashed #22c55e88;font-size:13px;color:#ffffffb3;text-align:left}
+.flag code{display:block;margin-top:6px;font:800 15px ui-monospace,Consolas,monospace;color:#86efac;word-break:break-all}
 </style>
 </head>
 <body>
@@ -30,7 +34,9 @@ a{color:#ffffff80;font-size:13px;display:inline-block;margin-top:22px}
  <h1>Visitas de NaviDedica</h1>
  <form id="f"><input id="k" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="Contraseña" required><button>Ver</button></form>
  <p class="err" id="e"></p>
- <div id="r" hidden><div class="n" id="n">0</div><p class="l">personas han entrado a la web</p><p class="s">Se actualiza solo cada 30 s</p></div>
+ <div id="r" hidden><div class="n" id="n">0</div><p class="l">personas han entrado a la web</p><p class="s">Se actualiza solo cada 30 s</p>
+  <div class="rf">🚩 <b>Intentos fallidos de contraseña:</b> <span id="fa">0</span><br><span id="uf"></span></div>
+  <div class="flag" id="fl" hidden>🏁 Flag secreta (si alguien te la manda, entró aquí):<code id="fv"></code></div></div>
  <a href="/">← Volver a la web</a>
 </main>
 <script>
@@ -38,11 +44,14 @@ const $ = s => document.querySelector(s);
 let clave = sessionStorage.getItem('nd_clave'), timer;
 async function ver() {
   const r = await fetch('/api/visitas', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({clave})}).catch(() => null);
-  if (!r || !r.ok) { $('#e').textContent = r && r.status === 401 ? 'Contraseña incorrecta' : 'No se pudo cargar, intenta de nuevo'; sessionStorage.removeItem('nd_clave'); return; }
-  const {personas} = await r.json();
+  if (!r || !r.ok) { $('#e').textContent = r && r.status === 401 ? 'Contraseña incorrecta' : r && r.status === 429 ? 'Demasiados intentos. Espera 15 minutos.' : 'No se pudo cargar, intenta de nuevo'; sessionStorage.removeItem('nd_clave'); return; }
+  const d = await r.json(), {personas} = d;
   sessionStorage.setItem('nd_clave', clave);
   $('#f').hidden = true; $('#e').textContent = ''; $('#r').hidden = false;
   $('#n').textContent = personas.toLocaleString('es');
+  $('#fa').textContent = d.fallos;
+  $('#uf').textContent = d.ultimoFallo ? 'Último: ' + new Date(d.ultimoFallo).toLocaleString('es') : 'Nadie ha intentado entrar 😎';
+  if (d.flag) { $('#fl').hidden = false; $('#fv').textContent = d.flag; }
   clearTimeout(timer); timer = setTimeout(ver, 30000);
 }
 $('#f').onsubmit = e => { e.preventDefault(); clave = $('#k').value; ver(); };
